@@ -1,0 +1,37 @@
+ if not (b.occupant[s2]&4):
+        if(b.hostage[s2]==player):
+            b.hostage[s2]=4
+            if(b.godfatherLocation[player] != s2):
+                remove(b.hostageSquares[player],s2,b.nHostageSquares[player])
+                b.nHostageSquares[player]-=1
+                insert(b.occupiedSquares[player],s2,b.nOccupiedSquares[player])
+                b.nOccupiedSquares[player]+=1
+            if(b.squares[s2][b.occupant[s2]]&1):
+                killGodfather(b,b.occupant[s2])
+            else:
+                b.squares[s2][b.occupant[s2]]=0
+                b.nSoldiers[b.occupant[s2]]-=1
+                remove(b.occupiedSquares[b.occupant[s2]],s2,b.nOccupiedSquares[b.occupant[s2]])
+                b.nOccupiedSquares[b.occupant[s2]]-=1
+            b.occupant[s2]=player
+        else:
+            if b.squares[s2][b.hostage[s2]]&8:
+                killGodfather(b,b.hostage[s2])
+            else:
+                b.squares[s2][b.hostage[s2]]=0
+                b.nSoldiers[b.hostage[s2]]-=1
+                remove(b.hostageSquares[b.hostage[s2]],s2,b.nHostageSquares[b.hostage[s2]])
+                b.nHostageSquares[b.hostage[s2]]-=1
+                b.hostage[s2]=4
+    else:
+        if(b.occupant[s2]!=player):
+            if(b.squares[s2][b.occupant[s2]]&1):
+                killGodfather(b,b.occupant[s2])
+            else:
+                b.squares[s2][b.occupant[s2]]-=2
+                b.nSoldiers[b.occupant[s2]]-=1
+                if not (b.squares[s2][b.occupant[s2]]):
+                    b.occupant[s2]=4
+                if not(b.squares[s2][b.occupant[s2]]&6):
+                    remove(b.occupiedSquares[b.occupant[s2]],s2,b.nOccupiedSquares[b.occupant[s2]])
+                    b.nOccupiedSquares[b.occupant[s2]]-=1
